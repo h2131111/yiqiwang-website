@@ -1,1 +1,342 @@
 
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="伊起玩桌遊｜板橋小型遊戲社群">
+<title>伊起玩桌遊｜板橋小型遊戲社群</title>
+<style>
+:root {
+  --bg:#0d0d0f;
+  --gold:#d7b56d;
+  --gold2:#f2dfaa;
+  --cream:#f5eedf;
+  --muted:#b9b2a4;
+  --line:rgba(215,181,109,.24);
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--cream);
+  font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  line-height:1.7;
+}
+a {color:inherit;text-decoration:none}
+.wrap {width:min(1120px,92%);margin:auto}
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(13,13,15,.95);
+  border-bottom:1px solid var(--line);
+}
+nav {
+  min-height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand {
+  font-weight:900;
+  color:var(--gold2);
+  font-size:1.2rem;
+  letter-spacing:.08em;
+}
+.brand small {
+  display:block;
+  font-size:.65rem;
+  color:var(--muted);
+}
+.links {
+  display:flex;
+  gap:22px;
+  font-size:.92rem;
+  color:var(--muted);
+}
+.links a:hover {color:var(--gold2)}
+.hero {
+  min-height:620px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at center,rgba(173,129,48,.2),transparent 55%),
+    linear-gradient(135deg,#111,#080809 65%,#17130c);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner {padding:80px 0}
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:.3em;
+  font-size:.8rem;
+}
+.hero h1 {
+  font-size:clamp(3rem,9vw,6.4rem);
+  line-height:1.08;
+  margin:18px 0;
+  color:var(--gold2);
+  font-weight:950;
+  letter-spacing:.08em;
+  text-shadow:0 5px 30px rgba(215,181,109,.18);
+}
+.hero p {
+  color:#ded5c4;
+  font-size:1.1rem;
+  margin:18px auto 30px;
+}
+.dice {
+  display:inline-grid;
+  place-items:center;
+  width:68px;
+  height:68px;
+  border:2px solid var(--gold);
+  border-radius:15px;
+  transform:rotate(-8deg);
+  background:linear-gradient(145deg,#26221a,#0d0d0f);
+  color:var(--gold2);
+  font-size:1.35rem;
+  font-weight:900;
+  margin-bottom:18px;
+}
+.btn {
+  display:inline-block;
+  padding:12px 25px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--gold2),#b88b3d);
+  color:#17130b;
+  font-weight:800;
+}
+section {padding:78px 0}
+.section-head {
+  text-align:center;
+  margin-bottom:38px;
+}
+.section-head span {
+  color:var(--gold);
+  letter-spacing:.2em;
+  font-size:.78rem;
+}
+.section-head h2 {
+  font-size:clamp(1.8rem,5vw,2.6rem);
+  margin:8px 0;
+  color:var(--gold2);
+}
+.section-head p {color:var(--muted)}
+.intro {
+  max-width:780px;
+  margin:auto;
+  text-align:center;
+  color:#d4cbbb;
+  font-size:1.05rem;
+}
+.intro strong {color:var(--gold2)}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.tile {
+  background:linear-gradient(145deg,#1b1b1d,#111113);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:25px;
+  min-height:180px;
+}
+.tile:hover {border-color:var(--gold)}
+.symbol {font-size:1.8rem}
+.tile h3 {color:var(--gold2);margin:8px 0 4px}
+.tile p {color:var(--muted);margin:0;font-size:.94rem}
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.step {
+  border-top:1px solid var(--gold);
+  padding:22px 18px;
+  background:#141416;
+  border-radius:0 0 14px 14px;
+}
+.step b {color:var(--gold)}
+.step h3 {color:var(--gold2)}
+.step p {color:var(--muted)}
+.contact {
+  background:#111113;
+  text-align:center;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.contact p {color:var(--muted);margin:8px auto 25px}
+footer {
+  padding:28px 0;
+  text-align:center;
+  color:#827b6f;
+  font-size:.85rem;
+}
+@media(max-width:760px) {
+  .links {gap:12px;font-size:.78rem}
+  .grid {grid-template-columns:repeat(2,1fr)}
+  .steps {grid-template-columns:1fr}
+  .hero {min-height:560px}
+  section {padding:62px 0}
+}
+@media(max-width:440px) {
+  nav {
+    align-items:flex-start;
+    padding:14px 0;
+    flex-direction:column;
+  }
+  .links {
+    width:100%;
+    justify-content:space-between;
+  }
+  .grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<header>
+<nav class="wrap">
+  <a class="brand" href="#top">
+    伊起玩桌遊
+    <small>板橋小型遊戲社群</small>
+  </a>
+  <div class="links">
+    <a href="#about">認識我們</a>
+    <a href="#games">桌遊分類</a>
+    <a href="#join">參加方式</a>
+    <a href="#contact">聯絡我們</a>
+  </div>
+</nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-inner wrap">
+    <div class="dice">伊7</div>
+    <div class="eyebrow">BOARD GAME COMMUNITY · BANQIAO</div>
+    <h1>伊起玩桌遊</h1>
+    <p>把日常放一邊，找一群有趣的人，<br>
+    用一場桌遊開啟新的相遇。</p>
+    <a class="btn" href="https://lin.ee/P9xZxiH" target="_blank">
+      加入 LINE，詢問活動
+    </a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span>ABOUT US</span>
+      <h2>不只是玩遊戲，更是認識新朋友</h2>
+    </div>
+    <div class="intro">
+      嗨！我們是<strong>伊起玩桌遊</strong>，
+      在板橋聚集喜歡桌遊、聊天與分享生活的朋友。
+      不論你是第一次接觸桌遊，還是已經是老手，
+      都歡迎來坐坐。<br><br>
+      不用擔心不會玩，現場會有人帶你認識規則；
+      我們希望每一次聚會，都能玩得自在、交到朋友，
+      留下值得回味的回憶。
+    </div>
+  </div>
+</section>
+
+<section id="games" style="background:#111113">
+  <div class="wrap">
+    <div class="section-head">
+      <span>GAME COLLECTION</span>
+      <h2>找到你喜歡的遊戲類型</h2>
+      <p>從輕鬆歡樂到燒腦策略，總有一款適合今天的你。</p>
+    </div>
+    <div class="grid">
+      <article class="tile">
+        <div class="symbol">🎉</div>
+        <h3>派對歡樂</h3>
+        <p>規則簡單、節奏熱鬧，快速炒熱氣氛。</p>
+      </article>
+      <article class="tile">
+        <div class="symbol">♟️</div>
+        <h3>策略經營</h3>
+        <p>規劃資源、安排布局，享受思考與成就感。</p>
+      </article>
+      <article class="tile">
+        <div class="symbol">🔎</div>
+        <h3>推理猜謎</h3>
+        <p>觀察線索、交換情報，找出故事真相。</p>
+      </article>
+      <article class="tile">
+        <div class="symbol">🧭</div>
+        <h3>合作冒險</h3>
+        <p>大家一起面對挑戰，合作完成任務。</p>
+      </article>
+      <article class="tile">
+        <div class="symbol">🎭</div>
+        <h3>陣營心機</h3>
+        <p>隱藏身分、讀懂人心，考驗默契與判斷。</p>
+      </article>
+      <article class="tile">
+        <div class="symbol">🏡</div>
+        <h3>家庭輕鬆</h3>
+        <p>容易上手、老少咸宜，享受簡單的快樂。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="section-head">
+      <span>HOW TO JOIN</span>
+      <h2>第一次參加也很簡單</h2>
+      <p>不用自己準備遊戲，帶著輕鬆的心情來就好。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <b>STEP 01</b>
+        <h3>加入 LINE 詢問</h3>
+        <p>透過 LINE 聯絡我們，了解近期活動日期、地點與名額。</p>
+      </div>
+      <div class="step">
+        <b>STEP 02</b>
+        <h3>確認活動資訊</h3>
+        <p>選擇適合的場次，確認參加方式與活動費用。</p>
+      </div>
+      <div class="step">
+        <b>STEP 03</b>
+        <h3>到場一起玩</h3>
+        <p>現場認識夥伴、挑選桌遊，享受歡樂的遊戲時光。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span>LET'S PLAY TOGETHER</span>
+      <h2>準備好一起玩了嗎？</h2>
+    </div>
+    <p>想知道近期活動、遊戲內容或參加方式？
+    歡迎透過 LINE 找我們聊聊。</p>
+    <a class="btn" href="https://lin.ee/P9xZxiH" target="_blank">
+      聯絡伊起玩 LINE
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 伊起玩桌遊｜板橋小型遊戲社群</div>
+</footer>
+</body>
+</html>
